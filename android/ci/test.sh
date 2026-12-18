@@ -32,7 +32,6 @@ alive(){ [ -n "$(adb shell pidof "$PKG" | tr -d '\r')" ]; }
 adb logcat -c || true
 if adb install -r "$APK" 2>&1 | tee /tmp/install.txt | grep -q Success; then pass "설치"; else fail "설치: $(tr '\n' ' ' < /tmp/install.txt)"; exit 0; fi
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
-adb shell settings put secure lockscreen.disabled 1 || true
 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1
 sleep 10
 if alive; then pass "앱이 열림"; else fail "앱이 열리자마자 꺼짐"; fi
@@ -40,6 +39,7 @@ shot 1-home
 say "첫 화면 글자: $(texts)"
 if [ -z "$(notif)" ]; then pass "운동 전에는 알림 없음"; else fail "운동 전인데 알림이 있음: $(notif)"; fi
 
+if tap "이 루틴으로 시작"; then pass "처음 화면에서 루틴 고름"; sleep 3; shot 1b-routine-picked; else info "루틴 고르기 단추 없음"; fi
 if tap "운동 시작"; then pass "운동 시작 누름"; else fail "운동 시작 단추를 못 찾음"; fi
 sleep 4
 shot 2-started

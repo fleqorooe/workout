@@ -36,6 +36,7 @@ jobs:
           api-level: 34
           target: google_apis
           arch: x86_64
+          profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash android/ci/test.sh build/test.apk
@@ -65,5 +66,5 @@ jobs:
       - name: Fail if the emulator test failed
         run: |
           test -f android/build/test-summary.txt
-          ! grep -q "^실패" android/build/test-summary.txt
+          if grep -q "^실패" android/build/test-summary.txt; then exit 1; fi
           grep -q "^점검 끝" android/build/test-summary.txt
