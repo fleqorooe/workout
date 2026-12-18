@@ -28,7 +28,7 @@ jar cf build/classes.jar -C build/classes .
 ( cd build/dex && zip -q -X ../base.apk classes.dex )
 "$BT/zipalign" -f -p 4 build/base.apk build/aligned.apk
 # 여기서 만드는 것은 서명하지 않은 앱 파일이다. 서명 열쇠는 저장소에도 빌드 기계에도 두지 않고,
-# 서명은 따로 해서 서명된 파일만 download/ 폴더에 올린다 (같은 열쇠여야 덮어 설치가 된다).
+# 서명은 따로 해서 서명된 파일만 app 가지에 올린다 (같은 열쇠여야 덮어 설치가 된다).
 cp build/aligned.apk build/unsigned.apk
 
 # 에뮬레이터 점검에만 쓰는 사본: 이번 빌드에서만 쓰고 버리는 임시 열쇠로 서명한다.
