@@ -231,6 +231,7 @@ public class WorkoutService extends Service {
         }
     }
 
+    /** 알림의 공통 모양. 계속 떠 있는 알림과 휴식 끝 알림은 서로 다른 묶음에 두어, 하나로 접혀 단추가 가려지지 않게 한다. */
     private Notification.Builder base(String channel, String title, String text) {
         Intent open = new Intent(this, MainActivity.class);
         open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
@@ -243,6 +244,7 @@ public class WorkoutService extends Service {
                 .setContentText(text)
                 .setContentIntent(openApp)
                 .setShowWhen(false)
+                .setGroup(channel)
                 .setVisibility(Notification.VISIBILITY_PUBLIC);
         if (Build.VERSION.SDK_INT >= 31) {
             b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);

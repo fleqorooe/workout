@@ -32,6 +32,7 @@ alive(){ [ -n "$(adb shell pidof "$PKG" | tr -d '\r')" ]; }
 adb logcat -c || true
 if adb install -r "$APK" 2>&1 | tee /tmp/install.txt | grep -q Success; then pass "설치"; else fail "설치: $(tr '\n' ' ' < /tmp/install.txt)"; exit 0; fi
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+adb shell locksettings set-disabled false || true
 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1
 sleep 10
 if alive; then pass "앱이 열림"; else fail "앱이 열리자마자 꺼짐"; fi
@@ -74,17 +75,15 @@ sleep 2
 adb shell cmd statusbar expand-notifications
 sleep 3
 shot 5-shade-rest
-say "상태창 글자: $(texts)"
+# 휴식 중에는 알림이 1초마다 바뀌어 화면 글자를 읽을 수 없으므로, 단추는 자리(픽셀 6 화면 기준)로 누른다
 D="$(left)"
-if tap "+15초"; then
-  sleep 2; E="$(left)"
-  say "+15초 전 ${D:-?}초, 뒤 ${E:-?}초"
-  if [ -n "${D:-}" ] && [ -n "${E:-}" ] && [ "$E" -gt "$((D + 8))" ]; then pass "알림의 +15초 단추"; else fail "알림의 +15초 단추가 안 먹음"; fi
-else info "상태창에서 +15초 단추를 못 찾아 못 눌러 봄"; fi
-if tap "넘기기"; then
-  sleep 3; N="$(notif)"; say "$N"
-  if echo "$N" | grep -q "id=1 .*단추=\['세트 완료'\]"; then pass "알림의 넘기기 단추"; else fail "알림의 넘기기 단추가 안 먹음"; fi
-else info "상태창에서 넘기기 단추를 못 찾아 못 눌러 봄"; fi
+adb shell input tap 399 969
+sleep 2; E="$(left)"
+say "+15초 전 ${D:-?}초, 뒤 ${E:-?}초"
+if [ -n "${D:-}" ] && [ -n "${E:-}" ] && [ "$E" -gt "$((D + 8))" ]; then pass "알림의 +15초 단추"; else fail "알림의 +15초 단추가 안 먹음"; fi
+adb shell input tap 225 969
+sleep 3; N="$(notif)"; say "$N"
+if echo "$N" | grep -q "id=1 .*단추=\['세트 완료'\]"; then pass "알림의 넘기기 단추"; else fail "알림의 넘기기 단추가 안 먹음"; fi
 shot 6-shade-set
 if tap "세트 완료"; then
   sleep 3; N="$(notif)"; say "$N"
@@ -110,7 +109,7 @@ for i in $(seq 1 45); do
 done
 if [ -n "$RANG" ]; then pass "화면이 꺼진 채로 휴식이 끝나면 알림이 옴"; say "$RANG"; else fail "휴식이 끝났는데 알림이 안 옴: $(notif)"; fi
 adb shell input keyevent KEYCODE_WAKEUP
-sleep 2
+sleep 1
 shot 7-rest-end
 adb shell wm dismiss-keyguard || true
 sleep 1
