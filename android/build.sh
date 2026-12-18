@@ -27,29 +27,24 @@ jar cf build/classes.jar -C build/classes .
 
 ( cd build/dex && zip -q -X ../base.apk classes.dex )
 "$BT/zipalign" -f -p 4 build/base.apk build/aligned.apk
-# 서명 열쇠: 저장소에는 두지 않는다. 빌드 기계에 열쇠가 주어지면(SIGN_KS_B64, SIGN_PASS) 그것을 쓰고,
-# 없으면 이번 빌드에서만 쓰는 임시 열쇠를 만든다.
-KS="build/sign.jks"
-if [ -n "${SIGN_KS_B64:-}" ] && [ -n "${SIGN_PASS:-}" ]; then
-  echo "$SIGN_KS_B64" | base64 -d > "$KS"
-  KS_PASS="$SIGN_PASS"
-  echo "서명: 고정 열쇠"
-else
-  KS_PASS="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 24)"
-  keytool -genkeypair -keystore "$KS" -storetype PKCS12 -alias workout -keyalg RSA -keysize 2048 \
-    -validity 10950 -storepass "$KS_PASS" -keypass "$KS_PASS" -dname "CN=workout" >/dev/null 2>&1
-  echo "서명: 이번 빌드용 임시 열쇠"
-fi
+# 여기서 만드는 것은 서명하지 않은 앱 파일이다. 서명 열쇠는 저장소에도 빌드 기계에도 두지 않고,
+# 서명은 따로 해서 서명된 파일만 download/ 폴더에 올린다 (같은 열쇠여야 덮어 설치가 된다).
+cp build/aligned.apk build/unsigned.apk
+
+# 에뮬레이터 점검에만 쓰는 사본: 이번 빌드에서만 쓰고 버리는 임시 열쇠로 서명한다.
+KS="build/test.jks"
+KS_PASS="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 24)"
 export KS_PASS
-"$BT/apksigner" sign --ks "$KS" --ks-key-alias workout --ks-pass env:KS_PASS --key-pass env:KS_PASS \
-  --out build/workout-routine.apk build/aligned.apk
+keytool -genkeypair -keystore "$KS" -storetype PKCS12 -alias test -keyalg RSA -keysize 2048 \
+  -validity 30 -storepass "$KS_PASS" -keypass "$KS_PASS" -dname "CN=test" >/dev/null 2>&1
+"$BT/apksigner" sign --ks "$KS" --ks-key-alias test --ks-pass env:KS_PASS --key-pass env:KS_PASS \
+  --out build/test.apk build/aligned.apk
 rm -f "$KS"
 
-echo "== 서명 확인"
-"$BT/apksigner" verify --verbose build/workout-routine.apk | head -8
 echo "== 앱 정보"
-"$BT/aapt2" dump badging build/workout-routine.apk | grep -E "^package|^sdkVersion|^targetSdkVersion|^uses-permission|^application-label:|^launchable-activity" 
+"$BT/aapt2" dump badging build/test.apk | grep -E "^package|^sdkVersion|^targetSdkVersion|^uses-permission|^application-label:|^launchable-activity"
 echo "== 들어 있는 파일"
-unzip -v build/workout-routine.apk | tail -n +4 | awk '{print $2, $NF}' | head -40
-if unzip -v build/workout-routine.apk | grep -E ' resources\.arsc$' | grep -qv 'Stored'; then echo "resources.arsc 가 압축되어 있음"; exit 1; fi
-ls -la build/workout-routine.apk
+unzip -v build/unsigned.apk | tail -n +4 | awk '{print $2, $NF}' | head -40
+if unzip -v build/unsigned.apk | grep -E ' resources\.arsc$' | grep -qv 'Stored'; then echo "resources.arsc 가 압축되어 있음"; exit 1; fi
+sha256sum build/unsigned.apk
+ls -la build/unsigned.apk
