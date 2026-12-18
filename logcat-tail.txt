@@ -1,0 +1,73 @@
+12-18 02:14:11.655  2458  2458 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 02:14:11.667  2458  2458 I AndroidRuntime: Using default boot image
+12-18 02:14:11.667  2458  2458 I AndroidRuntime: Leaving lock profiling enabled
+12-18 02:14:11.817  2458  2458 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 02:14:12.771  2458  2458 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
+12-18 02:14:13.170  2458  2458 D AndroidRuntime: Shutting down VM
+12-18 02:14:13.706  1839  2577 W chromium: [1218/021413.706507:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-18 02:14:14.288   524   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-18 02:14:14.288   524   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-18 02:14:14.288   524   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-18 02:14:16.194   524   555 I ActivityManager: Start proc 2776:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-18 02:14:17.136   524   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-18 02:14:17.138   524   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-18 02:14:17.141   524   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-18 02:14:17.823   524   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-18 02:14:17.851   524   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-18 02:14:17.949   524   551 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-18 02:14:18.501   524   555 I ActivityManager: Start proc 3013:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-18 02:14:18.787  2803  3030 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-18 02:14:18.966  2803  3051 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.fleqorooe.workout/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-18 02:14:18.966  2803  3051 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-18 02:14:18.966  2803  3051 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.fleqorooe.workout/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-18 02:14:18.966  2803  3051 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-18 02:14:19.662   524   555 I ActivityManager: Start proc 3114:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {io.github.fleqorooe.workout/org.chromium.content.app.SandboxedProcessService0:0}
+12-18 02:14:20.055  3114  3114 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-18 02:14:22.301   524   555 I ActivityManager: Start proc 3312:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-18 02:14:25.566  3312  3463 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-18 02:14:31.916  3969  3969 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 02:14:31.926  3969  3969 I AndroidRuntime: Using default boot image
+12-18 02:14:31.926  3969  3969 I AndroidRuntime: Leaving lock profiling enabled
+12-18 02:14:32.125  3969  3969 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 02:14:32.272  3969  3969 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 02:14:33.633  3969  3969 D AndroidRuntime: Shutting down VM
+12-18 02:14:33.679  3969  4122 I AndroidRuntime: NOTE: attach of thread 'binder:3969_3' failed
+12-18 02:14:35.258  4220  4220 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 02:14:35.277  4220  4220 I AndroidRuntime: Using default boot image
+12-18 02:14:35.279  4220  4220 I AndroidRuntime: Leaving lock profiling enabled
+12-18 02:14:35.667  4220  4220 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 02:14:35.763  4220  4220 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 02:14:36.857  4220  4220 D AndroidRuntime: Shutting down VM
+12-18 02:14:42.093  4611  4611 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 02:14:42.108  4611  4611 I AndroidRuntime: Using default boot image
+12-18 02:14:42.109  4611  4611 I AndroidRuntime: Leaving lock profiling enabled
+12-18 02:14:42.453  4611  4611 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 02:14:42.600  4611  4611 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 02:14:43.765  4611  4611 D AndroidRuntime: Shutting down VM
+12-18 02:14:44.800   524  1775 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.fleqorooe.workout; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=io.github.fleqorooe.workout/.WorkoutService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-18 02:14:49.805  4759  4759 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 02:14:49.812  4759  4759 I AndroidRuntime: Using default boot image
+12-18 02:14:49.812  4759  4759 I AndroidRuntime: Leaving lock profiling enabled
+12-18 02:14:49.915  4759  4759 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 02:14:49.954  4759  4759 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 02:14:52.014  4759  4759 D AndroidRuntime: Shutting down VM
+12-18 02:14:53.223  4858  4858 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 02:14:53.237  4858  4858 I AndroidRuntime: Using default boot image
+12-18 02:14:53.238  4858  4858 I AndroidRuntime: Leaving lock profiling enabled
+12-18 02:14:53.423  4858  4858 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 02:14:53.529  4858  4858 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 02:14:55.986  4858  4858 D AndroidRuntime: Shutting down VM
+12-18 02:14:56.810  4341  4987 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@808291
+12-18 02:14:57.069  3114  3245 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-18 02:15:30.597  5456  5456 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 02:15:30.611  5456  5456 I AndroidRuntime: Using default boot image
+12-18 02:15:30.611  5456  5456 I AndroidRuntime: Leaving lock profiling enabled
+12-18 02:15:30.741  5456  5456 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 02:15:30.824  5456  5456 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 02:15:32.033  5456  5456 D AndroidRuntime: Shutting down VM
+12-18 02:17:01.189  6476  6476 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 02:17:01.196  6476  6476 I AndroidRuntime: Using default boot image
+12-18 02:17:01.196  6476  6476 I AndroidRuntime: Leaving lock profiling enabled
+12-18 02:17:01.308  6476  6476 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 02:17:01.361  6476  6476 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 02:17:03.004  6476  6476 D AndroidRuntime: Shutting down VM
